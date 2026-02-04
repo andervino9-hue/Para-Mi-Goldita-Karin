@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Para Ti, Karin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: linear-gradient(135deg, #f8cdda, #fbd3e9);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .book {
+      width: 320px;
+      height: 480px;
+      perspective: 2000px;
+    }
+    .page {
+      width: 100%;
+      height: 100%;
+      background: #fffafc;
+      position: absolute;
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      transform-origin: left;
+      transition: transform 1s;
+      padding: 30px 25px;
+      box-sizing: border-box;
+      cursor: pointer;
+    }
+    .page h2 {
+      text-align: center;
+      color: #b14b72;
+    }
+    .page p {
+      color: #444;
+      line-height: 1.6;
+      margin-top: 20px;
+      font-size: 15px;
+    }
+    .page.flipped {
+      transform: rotateY(-160deg);
+    }
+    .hint {
+      position: absolute;
+      bottom: 30px;
+      color: #6b2d45;
+      font-size: 13px;
+      opacity: 0.7;
+    }
+    .audio-container {
+      position: fixed;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="book">
+  <div class="page" onclick="flip(this)">
+    <h2>Para Ti, Karin</h2>
+    <p>Este libro virtual es para ti,<br>con todo mi amor.</p>
+  </div>
+  <div class="page" onclick="flip(this)">
+    <h2>Capítulo I</h2>
+    <p>Desde que te conocí,<br>las nubes bajaron<br>y me enseñaron a amar.</p>
+  </div>
+  <div class="page" onclick="flip(this)">
+    <h2>Capítulo II</h2>
+    <p>Elegirte cada día,<br>sin dudar, sin pausa,<br>solo con el corazón.</p>
+  </div>
+  <div class="page" onclick="flip(this)">
+    <h2>Promesa</h2>
+    <p>Siempre tuyo,<br>con cada latido,<br>con cada palabra.</p>
+  </div>
+</div>
+
+<div class="hint">Haz clic en las páginas 💕</div>
+
+<div class="audio-container">
+  <iframe width="300" height="80" 
+    src="https://www.youtube.com/embed/xXE4tfrPB2A?autoplay=1&loop=1&playlist=xXE4tfrPB2A" 
+    frameborder="0" allow="autoplay; encrypted-media" allowfullscreen>
+  </iframe>
+</div>
+
+<script>
+  const pages = document.querySelectorAll('.page');
+  pages.forEach((page, index) => {
+    page.style.zIndex = pages.length - index;
+  });
+  function flip(page) {
+    page.classList.toggle('flipped');
+  }
+</script>
+
+</body>
+</html>
